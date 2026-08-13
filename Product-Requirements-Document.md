@@ -2,7 +2,7 @@
 Inventory Counting and Traceability System Using Computer Vision
 Living document: This PRD should evolve as the team learns from users, validates assumptions, and receives feedback. It should not be treated as a fixed specification.
 
-## ** 1. Project Information**
+## **1. Project Information**
 Participants: Valentina Roman, Miguel Fonseca, Juan Felipe Gomez, Sofia Aristizabal
 Status: Definition / Pre-Sprint 0
 Target Release: November 2026
