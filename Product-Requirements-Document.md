@@ -152,40 +152,27 @@ The following are intentionally excluded from the current product scope:
 * Automatic physical relocation of inventory.
 
 ## **10. Product Epics**
-ID
-Epic
-Purpose
-EP-00
-Access & Administration
-Allow authorized users to securely access and configure the system.
-EP-01
-Inventory Setup
-Establish the inventory information required for the system to understand warehouse items.
-EP-02
-Visual Inventory Counting
-Allow users to obtain inventory counts from visual information.
-EP-03
-Inventory Verification
-Allow users to review, understand, and correct computer-vision results.
-EP-04
-Inventory State
-Maintain a usable representation of current inventory.
-EP-05
-Movement Tracking
-Record when inventory items are taken or returned.
-EP-06
-Employee Identification
-Identify registered employees involved in inventory movements.
-EP-07
-Movement History
-Allow users to investigate historical inventory movements.
-EP-08
-Inventory Alerts
-Detect important inventory conditions such as stockouts.
-EP-09
-Dashboard & Notifications
-Present inventory information and alerts in an actionable way.
-EP-10
-Additional Visual Sources
-Expand inventory analysis from images to video and other supported sources.
+
+**EP-00**
+Access & Administration: Allow authorized users to securely access and configure the system.
+**EP-01**
+Inventory Setup: Establish the inventory information required for the system to understand warehouse items.
+**EP-02**
+Visual Inventory Counting: Allow users to obtain inventory counts from visual information.
+**EP-03**
+Inventory Verification: Allow users to review, understand, and correct computer-vision results.
+**EP-04**
+Inventory State: Maintain a usable representation of current inventory.
+**EP-05**
+Movement Tracking: Record when inventory items are taken or returned.
+**EP-06**
+Employee Identification: Identify registered employees involved in inventory movements.
+**EP-07**
+Movement History: Allow users to investigate historical inventory movements.
+**EP-08**
+Inventory Alerts: Detect important inventory conditions such as stockouts.
+**EP-09**
+Dashboard & Notifications: Present inventory information and alerts in an actionable way.
+**EP-10**
+Additional Visual Sources: Expand inventory analysis from images to video and other supported sources.
 
