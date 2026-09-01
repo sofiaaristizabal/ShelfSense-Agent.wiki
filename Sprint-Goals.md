@@ -14,4 +14,4 @@ Creating a model that identifies our specific inventory items by tagging the col
 
 ## **Sprint 4**
 
-Identify inventory items and faces in live video by creating a facial detection system, and integrating it with the already created model and live camera
+Identify and count inventory items and faces in live video by creating a facial detection system, and integrating it with the already created model and live camera
