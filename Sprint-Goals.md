@@ -1,0 +1,17 @@
+# Sprint goals: 
+
+**## Sprint 1**
+
+Refining the backlog by breaking down user stories into more specific stories, rewritting the product goal and translating it to english.
+
+**## Sprint 2**
+
+Start preparing the data that will be used for model training by collecting more than 600 images of the inventory items that will be detected
+
+**## Sprint 3**
+
+Creating a model that identifies our specific inventory items by tagging the collected data, augmenting the data for training, actually training the model and testing it's performance 
+
+**## Sprint 4**
+
+Identify inventory items and faces in live video by creating a facial detection system, and integrating it with the already created model and live camera
