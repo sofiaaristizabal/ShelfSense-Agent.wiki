@@ -15,3 +15,7 @@ Creating a model that identifies our specific inventory items by tagging the col
 ## **Sprint 4**
 
 Identify and count inventory items and faces in live video by creating a facial detection system, and integrating it with the already created model and live camera
+
+## **Sprint 5**
+
+Integrating a functional API that retrieves from the database with the dashboard
