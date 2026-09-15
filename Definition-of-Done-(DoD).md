@@ -1,15 +1,13 @@
 **1. Criterios generales de "Terminado"**
-
-<img width="646" height="246" alt="image" src="https://github.com/user-attachments/assets/411aeb4f-10c7-46f0-9afb-aa160da29558" />
+<img width="641" height="251" alt="image" src="https://github.com/user-attachments/assets/8a2fdc5d-fffe-4ad1-8921-0842a96e9313" />
 
 **2. Criterios de Done por área funcional**
-
-<img width="642" height="298" alt="image" src="https://github.com/user-attachments/assets/960117a7-9021-45dd-8d5b-83760c10d881" />
+<img width="661" height="303" alt="image" src="https://github.com/user-attachments/assets/e649807c-f49f-4625-8395-584ccee67b5f" />
 
 **3. Definition of Done por Sprint**
-
-<img width="648" height="183" alt="image" src="https://github.com/user-attachments/assets/4f85d804-4686-4bb8-b09f-f2e3f36164ad" />
+<img width="645" height="172" alt="image" src="https://github.com/user-attachments/assets/4c4bb9f6-9a08-43be-8864-5c18baef43b6" />
 
 **4. Definition of Done del MVP** 
+<img width="648" height="241" alt="image" src="https://github.com/user-attachments/assets/236993cb-69db-4266-90ce-476fe777c9b6" />
 
-<img width="645" height="238" alt="image" src="https://github.com/user-attachments/assets/8d9aa22f-3433-4381-93a7-a6181fb4b57c" />
+
