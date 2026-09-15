@@ -1,15 +1,18 @@
-**1. Criterios generales de "Terminado"**
-<img width="641" height="251" alt="image" src="https://github.com/user-attachments/assets/8a2fdc5d-fffe-4ad1-8921-0842a96e9313" />
+**1. General "Done" Criteria**
 
-**2. Criterios de Done por área funcional**
-<img width="661" height="303" alt="image" src="https://github.com/user-attachments/assets/e649807c-f49f-4625-8395-584ccee67b5f" />
+<img width="639" height="256" alt="image" src="https://github.com/user-attachments/assets/3b4b2ff0-523c-49d3-ac0c-cffd04fdfeed" />
 
-**3. Definition of Done por Sprint**
+**2. Done Criteria by Functional Area**
 
-<img width="645" height="172" alt="image" src="https://github.com/user-attachments/assets/4c4bb9f6-9a08-43be-8864-5c18baef43b6" />
+<img width="640" height="269" alt="image" src="https://github.com/user-attachments/assets/29e67b7d-9e10-472d-98cc-ec89a38e4b5a" />
 
-**4. Definition of Done del MVP** 
+**3. Definition of Done per Sprint**
 
-<img width="648" height="241" alt="image" src="https://github.com/user-attachments/assets/236993cb-69db-4266-90ce-476fe777c9b6" />
+<img width="638" height="172" alt="image" src="https://github.com/user-attachments/assets/2b956449-09ff-49d4-8777-2be7997e5eaf" />
+
+**4. Definition of Done for the MVP** 
+
+<img width="636" height="249" alt="image" src="https://github.com/user-attachments/assets/593977f1-e095-494a-84fa-82a3922ce56c" />
+
 
 
