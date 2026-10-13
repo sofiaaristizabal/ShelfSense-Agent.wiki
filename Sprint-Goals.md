@@ -19,3 +19,8 @@ Identify and count inventory items and faces in live video by creating a facial 
 ## **Sprint 5**
 
 Integrating a functional API that retrieves from the database with the dashboard
+
+
+## **Sprint 6**
+
+Integrate the image detection model, API, backend, frontend, and login, enabling a unified ecosystem.
