@@ -1,193 +1,381 @@
-# **Product Requirements Document (PRD)**
-Inventory Counting and Traceability System Using Computer Vision
 
-Living document: This PRD should evolve as the team learns from users, validates assumptions, and receives feedback. It should not be treated as a fixed specification.
+# Product Requirements Document (PRD)
 
-## **1. Project Information**
-Participants: Valentina Roman, Miguel Fonseca, Juan Felipe Gomez, Sofia Aristizabal
+**Product:** ShelfSense-Agent — Inventory Counting and Traceability System Using Computer Vision
 
-Status: Definition / Pre-Sprint 0
+**Living Document:** This PRD evolves as the team validates assumptions, develops new functionalities, and receives feedback. It represents the product vision, requirements, and expected capabilities rather than a list of exclusively completed features.
 
-Target Release: November 2026
+## 1. Project Information
 
-Product: Inventory Counting and Traceability System
+**Team:** Team 2 — ShelfSense-Agent
 
-## **2. Product Purpose**
-The product aims to help warehouse personnel reduce the time and human error associated with manually counting inventory and tracking the movement of warehouse items.
-The system will use computer vision to analyze images and video from sources such as:
-* Security cameras
-* Smart glasses
-* User-uploaded images
-* User-uploaded video
+**Participants:**
+- Sofia Aristizabal
+- Miguel Fonseca
+- Juan Felipe Gomez
+- Valentina Roman
 
-The system will progressively provide the ability to:
-1. Identify inventory items in visual data.
-2. Count visible units of inventory.
-3. Allow users to review and correct results.
-4. Maintain an up-to-date inventory record.
-5. Track when items are taken or returned.
-6. Identify registered employees involved in movements.
-7. Maintain a historical record of inventory movements.
-8. Detect relevant inventory conditions such as stockouts.
-9. Notify users when an important inventory condition occurs.
-10. Provide dashboards and historical information to help supervisors make decisions.
+**Status:** Sprint 7 — In Progress
 
-The product is not primarily intended to organize the physical warehouse. Interviews indicated that manual inventory counting and lack of visibility into item movements are more significant pain points.
+**Target Release:** November 2026
 
-## **3. Problem Statement**
-Warehouse personnel currently experience several problems when managing inventory.
-**Problem 1 — Manual counting**
-Inventory must often be counted manually, item by item. This consumes time and creates opportunities for human error.
-**Problem 2 — Lack of movement traceability**
-When an employee takes or returns an item, it may be difficult to determine:
-* Who moved it
-* What item was moved
-* When the movement happened
-* Where the item came from
-* Where it was taken
-**Problem 3 — Late awareness of stockouts**
-A warehouse supervisor may not discover that an item has run out until someone manually checks the inventory or the item is needed for an operation.
-**Problem 4 — Fragmented information**
-Information about inventory, employees, movements, and alerts may not exist in one place, making it difficult to understand the current state of the warehouse.
+**Product:** Inventory Counting and Traceability System
 
-## **4. User Problem / Desired Outcome**
-The core user need is:
-_Warehouse personnel need a faster and more reliable way to know how many items they have and understand what happens to those items over time, without manually counting and recording every movement._
-The desired outcome is not simply “AI-powered inventory.”
-The desired outcome is:
-_Less manual counting, fewer inventory errors, and better visibility into inventory movements._
+**Repository:** https://github.com/sofiaaristizabal/ShelfSense-Agent
 
-## **5. Target Users**
-**5.1 Warehouse Worker**
-The person who physically handles inventory.
-Typical needs:
-* Quickly know how many items are available.
-* Avoid manually counting large quantities.
-* Record or verify inventory changes.
-* Correct incorrect system results.
+**Product Backlog:** https://github.com/users/sofiaaristizabal/projects/1
 
-**5.2 Warehouse Supervisor**
-Responsible for monitoring inventory operations.
-Typical needs:
-* Know current inventory levels.
-* Know who moved an item.
-* Investigate inventory discrepancies.
-* Monitor stockouts.
-* Review historical movements.
-* Receive important alerts.
+## 2. Product Purpose
 
-**5.3 System Administrator**
-Responsible for configuring the system and maintaining business information.
-Typical needs:
-* Manage employees.
-* Manage inventory items.
-* Configure warehouse zones.
-* Configure user permissions.
-* Maintain the information required by the system.
+ShelfSense-Agent aims to simplify inventory counting and movement traceability in warehouses through computer vision and an integrated software platform.
 
-## **6. Business Objectives**
-The product should demonstrate measurable value in the following areas:
-**Objective 1 — Reduce manual inventory-counting effort**
-Users should spend less time manually counting inventory.
-**Objective 2 — Improve inventory visibility**
-Supervisors should be able to determine the current inventory state without manually reviewing every physical item.
-**Objective 3 — Improve movement traceability**
-The system should provide a historical record of inventory movements.
-**Objective 4 — Detect important inventory conditions earlier**
-The system should notify users when defined inventory conditions occur, particularly stockouts.
-**Objective 5 — Validate the usefulness of computer vision for warehouse inventory**
-The MVP should determine whether computer vision can provide sufficiently useful inventory information in the project's target environment.
+The product addresses two main operational challenges: the time and human error associated with manual inventory counting, and the limited visibility of item movements within a warehouse.
 
-## **7. Strategic Fit**
-The product focuses on a specific warehouse pain point rather than attempting to automate the entire warehouse.
-The initial strategic focus is:
-_Inventory counting + movement traceability + actionable alerts._
-Physical warehouse organization is deliberately not the primary focus.
-This keeps the MVP centered on the problem validated through user interviews.
+The system uses computer vision to analyze visual information from sources such as security cameras, live video, uploaded images, and uploaded videos. Smart glasses may be considered as an additional source in future developments.
 
-## **8. Assumptions**
-The following assumptions currently influence product planning.
-1. Images and video can be processed on a server or cloud environment.
+The product is designed to progressively provide the following capabilities:
+
+1. Identify inventory items through computer vision.
+2. Automatically count visible inventory items.
+3. Allow users to review and correct detection results.
+4. Maintain updated inventory information.
+5. Detect movements involving inventory items.
+6. Determine whether an item was taken or returned.
+7. Associate movements with inventory items, timestamps, and warehouse zones.
+8. Identify registered employees when applicable.
+9. Maintain historical records of inventory movements.
+10. Detect important inventory conditions, such as stockouts.
+11. Provide alerts and notifications when relevant.
+12. Present inventory information through an integrated dashboard and visual interface.
+
+An intelligent agent is intended to connect automated detection and inventory information with user interaction, supporting the verification and interpretation of results.
+
+The product does not primarily focus on physically organizing warehouses. User interviews identified inventory counting and movement traceability as more significant operational needs.
+
+**Product Goal:** Reduce manual inventory effort, improve inventory accuracy, and provide reliable visibility into inventory movements through computer vision, automation, and an accessible user interface.
+
+## 3. Problem Statement
+
+Warehouse inventory management frequently depends on manual processes that require considerable time and effort and are vulnerable to human error.
+
+The main problems identified are:
+
+### 3.1 Manual Inventory Counting
+
+Warehouse employees often need to count items individually to determine available quantities.
+
+This process is repetitive, time-consuming, and susceptible to errors that can affect inventory reliability.
+
+### 3.2 Limited Movement Traceability
+
+When an inventory item is taken or returned, warehouse personnel may not have sufficient information to determine:
+
+- Which item was moved.
+- Whether the item was taken or returned.
+- Who performed the movement.
+- When the movement occurred.
+- Which warehouse zone was involved.
+
+This lack of traceability makes it difficult to investigate inventory discrepancies and understand how inventory levels change over time.
+
+### 3.3 Late Identification of Inventory Issues
+
+Stock discrepancies and stockouts may remain unnoticed until employees manually inspect the warehouse or attempt to retrieve an unavailable item.
+
+This delays operational responses and reduces inventory visibility.
+
+### 3.4 Fragmented Inventory Information
+
+Inventory quantities, employee records, movement information, and detection results may exist in separate systems or manual records.
+
+Without an integrated platform, supervisors may struggle to obtain a reliable overview of warehouse operations.
+
+### 3.5 Uncertain Automated Detection Results
+
+Computer vision models can produce incorrect or low-confidence results due to factors such as lighting, occlusion, camera angles, and similarities between objects.
+
+Warehouse personnel need mechanisms to review, validate, and correct results before using them as reliable inventory information.
+
+ShelfSense-Agent addresses these problems by combining visual detection, inventory information, movement traceability, and human verification in a unified system.
+
+## 4. User Problem / Desired Outcome
+
+### User Problem
+
+Warehouse workers and supervisors need a faster and more reliable way to know how many inventory items are available and understand what happens to those items over time.
+
+Traditional inventory management requires repetitive manual counting and does not always provide sufficient information about item movements.
+
+Although computer vision can automate parts of the process, users must also be able to review uncertain detections and correct errors to maintain reliable inventory records.
+
+### Desired Outcome
+
+ShelfSense-Agent aims to provide a centralized inventory management experience that combines automatic visual detection, inventory tracking, and user verification.
+
+The expected outcomes are:
+
+- Reduce time spent manually counting inventory.
+- Minimize errors in inventory identification and counting.
+- Improve visibility into available inventory quantities.
+- Track items taken from or returned to the warehouse.
+- Associate movements with relevant items, timestamps, warehouse zones, and identifiable registered employees.
+- Allow users to review low-confidence results.
+- Enable correction of incorrect detections.
+- Provide access to updated inventory information.
+- Support real-time image detection through camera integration.
+- Facilitate operational decisions through dashboards and historical information.
+
+The desired outcome is not simply an AI-powered inventory system.
+
+**The primary outcome is less manual work, fewer inventory errors, and greater visibility and traceability of warehouse operations.**
+
+## 5. Target Users
+
+### 5.1 Warehouse Worker
+
+A person who physically handles inventory items.
+
+**Typical needs:**
+- Quickly determine available inventory quantities.
+- Avoid repetitive manual counting.
+- Record or verify inventory changes.
+- Review computer vision results.
+- Correct inaccurate detections.
+- Interact with the system through an accessible interface.
+
+### 5.2 Warehouse Supervisor
+
+A person responsible for monitoring warehouse operations and inventory information.
+
+**Typical needs:**
+- Monitor current inventory levels.
+- Review inventory movements.
+- Identify which registered employee was involved in a movement when applicable.
+- Investigate inventory discrepancies.
+- Monitor stockouts.
+- Access historical movement records.
+- Receive relevant alerts and notifications.
+
+### 5.3 System Administrator
+
+A person responsible for configuring the system and maintaining operational information.
+
+**Typical needs:**
+- Manage registered employees.
+- Maintain the inventory catalog.
+- Configure logical warehouse zones.
+- Manage users and permissions.
+- Maintain the information required by the system.
+
+## 6. Business Objectives
+
+ShelfSense-Agent is designed to demonstrate value in five areas.
+
+### Objective 1 — Reduce Manual Inventory-Counting Effort
+
+Reduce the time warehouse personnel spend manually identifying and counting inventory items.
+
+### Objective 2 — Improve Inventory Visibility
+
+Provide supervisors with accessible inventory information without requiring continuous manual inspections.
+
+### Objective 3 — Improve Movement Traceability
+
+Provide historical records that describe inventory movements, including relevant items, movement types, timestamps, warehouse zones, and associated employees when identifiable.
+
+### Objective 4 — Detect Important Inventory Conditions Earlier
+
+Support the identification of inventory discrepancies, stockouts, and other relevant conditions.
+
+### Objective 5 — Validate Computer Vision for Inventory Management
+
+Evaluate whether computer vision can provide sufficiently accurate and useful inventory information within the project's target environment.
+
+## 7. Strategic Fit
+
+ShelfSense-Agent focuses on a specific and validated warehouse problem rather than attempting to automate every warehouse operation.
+
+Its initial strategic priorities are:
+
+1. Automated inventory counting.
+2. Inventory movement traceability.
+3. Inventory verification and correction.
+4. Actionable inventory monitoring and alerts.
+
+Physical warehouse organization and autonomous warehouse robotics are not primary objectives.
+
+This focused scope enables the team to develop and validate a practical inventory solution incrementally.
+
+## 8. Assumptions
+
+The following assumptions guide product development:
+
+1. Images and videos can be processed using a server or cloud environment.
 2. The system does not need to operate completely offline.
-3. The MVP will begin with a limited catalog of inventory items.
-4. Items can be visually distinguished sufficiently for computer vision models to identify them.
-5. Employees whose identities are recognized by the system will be registered beforehand.
+3. The initial MVP will support a limited catalog of inventory items.
+4. Inventory items must be visually distinguishable for accurate recognition.
+5. Employees recognized by the system must be registered beforehand.
 6. Employee consent and applicable privacy requirements must be addressed before facial recognition is used.
-7. Warehouse locations can initially be represented as logical zones rather than detailed physical maps.
-8. Existing cameras or simulated image/video sources will be used for the project.
-9. The project does not include physical camera installation.
-10. Computer vision performance will depend on image quality, lighting, camera position, occlusion, and item appearance.
-11. The MVP will initially focus on a controlled set of inventory items rather than attempting to recognize every possible warehouse object.
+7. Warehouse locations can initially be represented using logical zones.
+8. Existing cameras or simulated visual sources will be used.
+9. Physical camera installation is not included in the project.
+10. Computer vision performance depends on lighting, camera placement, image quality, occlusion, and item appearance.
+11. Automated detections may require human verification and correction.
+12. Real-time detection requires coordination between the camera, detection model, backend, and frontend.
+13. The MVP will prioritize a controlled inventory environment before expanding to more complex scenarios.
 
-## **9. Product Scope**
-**In Scope**
-* User authentication and authorization.
-* Inventory catalog.
-* Employee registration.
-* Logical warehouse zones.
-* Image-based inventory analysis.
-* Automatic item identification.
-* Automatic item counting.
-* Manual verification and correction.
-* Inventory updates.
-* Video-based analysis.
-* Movement detection.
-* Registered employee identification.
-* Movement history.
-* Stockout detection.
-* Location-related alerts.
-* Notifications.
-* Inventory dashboard.
-* Historical inventory information.
+## 9. Product Scope
 
-**Out of Scope**
-The following are intentionally excluded from the current product scope:
-* Physical installation of cameras.
-* Hardware development for smart glasses.
-* Edge/embedded AI optimization.
-* Product quality inspection.
-* Detection of manufacturing defects.
-* Retail-style planogram enforcement.
-* Automatic purchase-order generation.
-* Automatic inventory replenishment.
-* Recognition of unknown members of the public.
-* General-purpose facial recognition.
-* Fully autonomous warehouse robotics.
-* Automatic physical relocation of inventory.
+### In Scope
 
-## **10. Product Epics**
+The product scope includes:
 
-**EP-00**
-Access & Administration: Allow authorized users to securely access and configure the system.
+- User authentication and authorization.
+- Inventory catalog management.
+- Employee registration.
+- Logical warehouse zone management.
+- Image-based inventory analysis.
+- Automatic inventory item identification.
+- Automatic item counting.
+- Manual detection review and correction.
+- Inventory information updates.
+- Video-based inventory analysis.
+- Live camera integration.
+- Inventory movement detection.
+- Identification of items taken or returned.
+- Movement timestamps.
+- Movement association with inventory items.
+- Movement association with warehouse zones.
+- Registered employee identification.
+- Handling of unrecognized individuals.
+- Inventory movement history.
+- Stockout detection.
+- Inventory-related alerts.
+- Notifications.
+- Inventory dashboard.
+- Historical inventory information.
+- Visual interaction with the ShelfSense-Agent.
 
-**EP-01**
-Inventory Setup: Establish the inventory information required for the system to understand warehouse items.
+These capabilities belong to the product's intended scope and are not necessarily all completed.
 
-**EP-02**
-Visual Inventory Counting: Allow users to obtain inventory counts from visual information.
+### Out of Scope
 
-**EP-03**
-Inventory Verification: Allow users to review, understand, and correct computer-vision results.
+The following functionalities are excluded from the current product scope:
 
-**EP-04**
-Inventory State: Maintain a usable representation of current inventory.
+- Physical installation of cameras.
+- Development of smart glasses hardware.
+- Edge or embedded AI optimization.
+- Product quality inspection.
+- Manufacturing defect detection.
+- Retail-style planogram enforcement.
+- Automatic purchase-order generation.
+- Automatic inventory replenishment.
+- General-purpose recognition of unknown individuals.
+- General-purpose facial recognition.
+- Fully autonomous warehouse robotics.
+- Automatic physical relocation of inventory.
 
-**EP-05**
-Movement Tracking: Record when inventory items are taken or returned.
+## 10. Product Epics
 
-**EP-06**
-Employee Identification: Identify registered employees involved in inventory movements.
+### EP-00 — Access & Administration
 
-**EP-07**
-Movement History: Allow users to investigate historical inventory movements.
+Allow authorized users to access and configure the system securely.
 
-**EP-08**
-Inventory Alerts: Detect important inventory conditions such as stockouts.
+### EP-01 — Inventory Setup
 
-**EP-09**
-Dashboard & Notifications: Present inventory information and alerts in an actionable way.
+Establish and maintain the inventory information required by the system.
 
-**EP-10**
-Additional Visual Sources: Expand inventory analysis from images to video and other supported sources.
+### EP-02 — Visual Inventory Counting
 
+Identify and count inventory items using computer vision.
 
+### EP-03 — Inventory Verification
+
+Allow users to review, validate, and correct automated detection results.
+
+### EP-04 — Inventory State
+
+Maintain an accessible and reliable representation of current inventory.
+
+### EP-05 — Movement Tracking
+
+Detect and record inventory movements, including items taken or returned.
+
+### EP-06 — Employee Identification
+
+Identify registered employees associated with inventory movements and handle unrecognized individuals.
+
+### EP-07 — Movement History
+
+Provide historical information about inventory movements.
+
+### EP-08 — Inventory Alerts
+
+Detect important inventory conditions, including potential stockouts.
+
+### EP-09 — Dashboard & Notifications
+
+Present inventory information, alerts, and relevant results through an accessible interface.
+
+### EP-10 — Additional Visual Sources
+
+Expand inventory analysis through videos, live cameras, and other supported visual sources.
+
+## 11. Sprint 7 Focus
+
+Sprint 7 focuses on integrating the ShelfSense-Agent with a visual interface in the frontend and updating the camera implementation to support real-time image detection.
+
+The sprint emphasizes:
+
+- Agent integration with the frontend.
+- Visual interaction with the agent.
+- Real-time camera-based detection.
+- Detection review and correction.
+- Inventory movement tracking and traceability.
+- Handling unrecognized individuals.
+
+The related user stories include:
+
+### Detection Review and Correction
+
+- [#51 — Review Low-Confidence Results](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/51)
+- [#52 — Mark a Detection as Incorrect](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/52)
+- [#54 — Correct the Detected Item Type](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/54)
+- [#55 — Review the Final Inventory Result](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/55)
+
+### Movement Detection and Traceability
+
+- [#63 — Detect an Item Movement](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/63)
+- [#64 — Determine Whether an Item Was Taken or Returned](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/64)
+- [#65 — Associate a Movement with an Inventory Item](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/65)
+- [#66 — Record the Time of a Movement](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/66)
+- [#67 — Associate a Movement with a Warehouse Zone](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/67)
+
+### Employee Identification
+
+- [#70 — Handle an Unrecognized Person](https://github.com/sofiaaristizabal/ShelfSense-Agent/issues/70)
+
+The implementation and acceptance status of each user story should be verified in the product backlog.
+
+## 12. Future Work
+
+The following areas may be addressed in future iterations depending on Sprint 7 results and project priorities:
+
+1. Improve the reliability of real-time object detection.
+2. Optimize camera performance and processing latency.
+3. Improve agent responses and frontend interactions.
+4. Strengthen detection verification and correction workflows.
+5. Improve inventory movement tracking accuracy.
+6. Expand testing across warehouse conditions.
+7. Validate system performance with additional inventory items.
+8. Improve historical information and operational monitoring.
+9. Strengthen integration testing across system components.
+10. Collect user feedback and refine the inventory management experience.
+
+## 13. Related Documentation
+
+- **Project Wiki:** https://github.com/sofiaaristizabal/ShelfSense-Agent/wiki
+- **Sprint Goals:** https://github.com/sofiaaristizabal/ShelfSense-Agent/wiki/Sprint-Goals
+- **Definition of Done:** https://github.com/sofiaaristizabal/ShelfSense-Agent/wiki/Definition-of-Done-(DoD)
+- **Product Backlog:** https://github.com/users/sofiaaristizabal/projects/1
+- **GitHub Repository:** https://github.com/sofiaaristizabal/ShelfSense-Agent
